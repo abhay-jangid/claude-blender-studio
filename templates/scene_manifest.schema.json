@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/abhay-jangid/claude-blender-studio/templates/scene_manifest.schema.json",
+  "title": "CLAUDE BLENDER STUDIO Scene Manifest",
+  "description": "Single source of truth for shot setup, physical wind/rain, camera optics, lighting, speed-of-sound event log, and staged bake order.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "shotId",
+    "title",
+    "aspectRatio",
+    "fps",
+    "durationSeconds",
+    "preRollFrames",
+    "outputFormat",
+    "metricScale",
+    "detailBudget",
+    "masterWind",
+    "camera",
+    "lighting",
+    "eventLog",
+    "bakeOrder"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "shotId": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9_-]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "aspectRatio": {
+      "type": "string",
+      "enum": ["16:9", "9:16"]
+    },
+    "fps": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 120,
+      "default": 24
+    },
+    "durationSeconds": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "preRollFrames": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 240,
+      "default": 36
+    },
+    "outputFormat": {
+      "type": "string",
+      "enum": ["PNG_SEQUENCE", "EXR_SEQUENCE"]
+    },
+    "metricScale": {
+      "type": "number",
+      "const": 1.0,
+      "description": "Locked metric unit scale: 1.0 Blender unit = 1 meter."
+    },
+    "detailBudget": {
+      "type": "object",
+      "required": ["heroMaxMeters", "midgroundMaxMeters", "maxTextureHero", "maxTextureMid"],
+      "properties": {
+        "heroMaxMeters": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "default": 5
+        },
+        "midgroundMaxMeters": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "default": 25
+        },
+        "maxTextureHero": {
+          "type": "string",
+          "enum": ["1K", "2K", "4K"]
+        },
+        "maxTextureMid": {
+          "type": "string",
+          "enum": ["1K", "2K"]
+        }
+      }
+    },
+    "masterWind": {
+      "type": "object",
+      "required": [
+        "enabled",
+        "directionDeg",
+        "elevationDeg",
+        "baseSpeedMs",
+        "gustAmplitudeMs",
+        "gustPeriodSec",
+        "turbulenceStrength",
+        "turbulenceSeed",
+        "rainFallSpeedMs"
+      ],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "directionDeg": { "type": "number", "minimum": 0, "maximum": 360 },
+        "elevationDeg": { "type": "number", "minimum": -90, "maximum": 90 },
+        "baseSpeedMs": { "type": "number", "minimum": 0 },
+        "gustAmplitudeMs": { "type": "number", "minimum": 0 },
+        "gustPeriodSec": { "type": "number", "exclusiveMinimum": 0 },
+        "turbulenceStrength": { "type": "number", "minimum": 0 },
+        "turbulenceSeed": { "type": "integer", "minimum": 0 },
+        "rainFallSpeedMs": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Vertical raindrop terminal speed in m/s; rain slant angle = atan(v_wind / v_fall)."
+        }
+      }
+    },
+    "camera": {
+      "type": "object",
+      "required": ["sensorWidthMm", "focalLengthMm", "shutterAngleDeg", "rigType", "focusTargetObject"],
+      "properties": {
+        "sensorWidthMm": {
+          "type": "number",
+          "enum": [24.89, 36, 36.0]
+        },
+        "focalLengthMm": {
+          "type": "number",
+          "minimum": 12,
+          "maximum": 200
+        },
+        "shutterAngleDeg": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 360,
+          "default": 180,
+          "description": "180 deg maps to Blender motion blur shutter 0.5."
+        },
+        "rigType": {
+          "type": "string",
+          "enum": ["tripod", "dolly", "crane", "handheld"]
+        },
+        "focusTargetObject": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "lighting": {
+      "type": "object",
+      "required": ["keyKelvin", "fillKelvin", "mood", "useAgX", "volumetricEnabled"],
+      "properties": {
+        "keyKelvin": { "type": "integer", "minimum": 1500, "maximum": 12000 },
+        "fillKelvin": { "type": "integer", "minimum": 1500, "maximum": 12000 },
+        "mood": { "type": "string", "minLength": 1 },
+        "useAgX": { "type": "boolean", "const": true },
+        "volumetricEnabled": { "type": "boolean" }
+      }
+    },
+    "eventLog": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "frame",
+          "worldXyz",
+          "impulseVector",
+          "materialPair",
+          "cameraDistanceM",
+          "audioDelayFrames",
+          "sfxLayers"
+        ],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "frame": { "type": "integer", "minimum": 1 },
+          "worldXyz": {
+            "type": "array",
+            "items": { "type": "number" },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "impulseVector": {
+            "type": "array",
+            "items": { "type": "number" },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "materialPair": { "type": "string", "minLength": 1 },
+          "cameraDistanceM": { "type": "number", "minimum": 0 },
+          "audioDelayFrames": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "round(cameraDistanceM / (343 / fps))"
+          },
+          "sfxLayers": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "bakeOrder": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["RIGID_BODY", "CLOTH_PROXY", "PARTICLES_FX"]
+      },
+      "minItems": 1
+    }
+  }
+}
+

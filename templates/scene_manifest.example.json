@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "shotId": "shot_010_knight_landing",
+  "title": "Low-poly armored knight rooftop landing in wind and rain",
+  "aspectRatio": "16:9",
+  "fps": 24,
+  "durationSeconds": 8,
+  "preRollFrames": 36,
+  "outputFormat": "PNG_SEQUENCE",
+  "metricScale": 1.0,
+  "detailBudget": {
+    "heroMaxMeters": 5,
+    "midgroundMaxMeters": 25,
+    "maxTextureHero": "1K",
+    "maxTextureMid": "1K"
+  },
+  "masterWind": {
+    "enabled": true,
+    "directionDeg": 235,
+    "elevationDeg": -6,
+    "baseSpeedMs": 6.5,
+    "gustAmplitudeMs": 3.5,
+    "gustPeriodSec": 4.2,
+    "turbulenceStrength": 1.4,
+    "turbulenceSeed": 42,
+    "rainFallSpeedMs": 8.5
+  },
+  "camera": {
+    "sensorWidthMm": 36,
+    "focalLengthMm": 35,
+    "shutterAngleDeg": 180,
+    "rigType": "dolly",
+    "focusTargetObject": "Knight_FocusEmpty"
+  },
+  "lighting": {
+    "keyKelvin": 6500,
+    "fillKelvin": 4200,
+    "mood": "stormy_blue_hour_rooftop_rim",
+    "useAgX": true,
+    "volumetricEnabled": false
+  },
+  "eventLog": [
+    {
+      "id": "evt_knight_impact",
+      "frame": 42,
+      "worldXyz": [0.0, 0.0, 0.0],
+      "impulseVector": [0.2, 0.0, -9.8],
+      "materialPair": "steel_greaves_on_wet_slate",
+      "cameraDistanceM": 14.3,
+      "audioDelayFrames": 1,
+      "sfxLayers": [
+        "boot_slate_transient_crack",
+        "plate_armor_ring_resonance",
+        "rooftop_sub_thud_60hz",
+        "water_splash_slate_debris_tail"
+      ]
+    },
+    {
+      "id": "evt_wind_gust_sheet",
+      "frame": 96,
+      "worldXyz": [-6.5, 4.2, 0.8],
+      "impulseVector": [3.5, 1.8, 0.4],
+      "materialPair": "loose_tin_sheet_on_timber_frame",
+      "cameraDistanceM": 28.6,
+      "audioDelayFrames": 2,
+      "sfxLayers": [
+        "tin_rattle_attack",
+        "metal_flex_resonance",
+        "wind_gust_swell",
+        "rain_patter_shift"
+      ]
+    },
+    {
+      "id": "evt_distant_thunder",
+      "frame": 148,
+      "worldXyz": [-120.0, 95.0, 80.0],
+      "impulseVector": [0.0, 0.0, 0.0],
+      "materialPair": "atmospheric_lightning_discharge",
+      "cameraDistanceM": 171.5,
+      "audioDelayFrames": 12,
+      "sfxLayers": [
+        "thunder_high_crack_lpf",
+        "thunder_mid_roll",
+        "thunder_sub_boom",
+        "city_reverb_tail"
+      ]
+    }
+  ],
+  "bakeOrder": [
+    "RIGID_BODY",
+    "CLOTH_PROXY",
+    "PARTICLES_FX"
+  ]
+}
+

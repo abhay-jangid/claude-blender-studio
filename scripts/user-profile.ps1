@@ -436,20 +436,72 @@ function Select-StudioTracks {
 
 function Get-ActiveStudioSkills {
     param(
-        [Parameter(Mandatory = $true)][string]$WorkspaceDir
+        [Parameter(Mandatory = $true)][string]$WorkspaceDir,
+        [AllowEmptyCollection()][string[]]$SelectedTracks = @('full-studio')
     )
+    $allCanonical = @(
+        'studio-setup',
+        'cinema-director',
+        'world-and-lookdev',
+        'rig-and-motion',
+        'physics-and-vfx',
+        'foley-and-sound',
+        'quality-gate'
+    )
+    $tracksLower = @($SelectedTracks | ForEach-Object { ([string]$_).ToLowerInvariant() })
+
+    # Map selected tracks to the exact 7 studio skill names
+    $wanted = New-Object System.Collections.Generic.List[string]
+    [void]$wanted.Add('studio-setup')
+    [void]$wanted.Add('cinema-director')
+    if ($tracksLower -contains 'full-studio' -or $tracksLower.Count -eq 0) {
+        foreach ($s in $allCanonical) {
+            if (-not $wanted.Contains($s)) { [void]$wanted.Add($s) }
+        }
+    } else {
+        if ($tracksLower -contains 'motion-graphics') {
+            foreach ($s in @('world-and-lookdev', 'foley-and-sound')) {
+                if (-not $wanted.Contains($s)) { [void]$wanted.Add($s) }
+            }
+        }
+        if ($tracksLower -contains 'low-poly-movie') {
+            foreach ($s in @('world-and-lookdev', 'rig-and-motion', 'physics-and-vfx', 'foley-and-sound')) {
+                if (-not $wanted.Contains($s)) { [void]$wanted.Add($s) }
+            }
+        }
+        if ($tracksLower -contains 'hard-surface-cgi') {
+            foreach ($s in @('world-and-lookdev', 'physics-and-vfx', 'foley-and-sound')) {
+                if (-not $wanted.Contains($s)) { [void]$wanted.Add($s) }
+            }
+        }
+        if ($tracksLower -contains 'hybrid-photoreal') {
+            foreach ($s in @('world-and-lookdev', 'rig-and-motion', 'physics-and-vfx', 'foley-and-sound')) {
+                if (-not $wanted.Contains($s)) { [void]$wanted.Add($s) }
+            }
+        }
+    }
+    if (-not $wanted.Contains('quality-gate')) { [void]$wanted.Add('quality-gate') }
+
+    # Filter to skills actually installed in .claude/skills/*/SKILL.md (preserve canonical order)
     $skillsDir = Join-Path -Path (Join-Path -Path $WorkspaceDir -ChildPath '.claude') -ChildPath 'skills'
-    $skills = @()
+    $installed = @()
     if (Test-Path -LiteralPath $skillsDir) {
         $skillFiles = @(Get-ChildItem -LiteralPath $skillsDir -Recurse -Filter 'SKILL.md' -File -ErrorAction SilentlyContinue)
         foreach ($sf in $skillFiles) {
             $parentName = Split-Path -Leaf (Split-Path -Parent $sf.FullName)
-            if (-not [string]::IsNullOrWhiteSpace($parentName) -and ($skills -notcontains $parentName)) {
-                $skills += $parentName
+            if (-not [string]::IsNullOrWhiteSpace($parentName) -and ($installed -notcontains $parentName)) {
+                $installed += $parentName
             }
         }
     }
-    return $skills
+
+    $result = @()
+    foreach ($name in $allCanonical) {
+        if ($wanted.Contains($name) -and ($installed -contains $name)) {
+            $result += $name
+        }
+    }
+    return $result
 }
 
 function Save-MachineProfile {
@@ -469,8 +521,8 @@ function New-MachineProfileObject {
         [Parameter(Mandatory = $true)][string]$UserName,
         [Parameter(Mandatory = $true)]$Hardware,
         [Parameter(Mandatory = $true)]$Tier,
-        [Parameter(Mandatory = $true)][string[]]$SelectedTracks,
-        [string[]]$ActiveSkills = @(),
+        [Parameter(Mandatory = $true)][AllowEmptyCollection()][string[]]$SelectedTracks,
+        [AllowEmptyCollection()][string[]]$ActiveSkills = @(),
         $ToolVersions = $null,
         [string]$McpRuntime = 'uvx'
     )
@@ -480,7 +532,7 @@ function New-MachineProfileObject {
         $ToolVersions = [ordered]@{}
     }
     if (@($ActiveSkills).Count -eq 0) {
-        $ActiveSkills = @(Get-ActiveStudioSkills -WorkspaceDir $WorkspaceDir)
+        $ActiveSkills = @(Get-ActiveStudioSkills -WorkspaceDir $WorkspaceDir -SelectedTracks $SelectedTracks)
     }
 
     return [PSCustomObject]@{

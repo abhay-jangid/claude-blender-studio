@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLAUDE BLENDER STUDIO — 16:9 Compositor</title>
+  <style>
+    :root {
+      --canvas-w: 1920px;
+      --canvas-h: 1080px;
+      --safe-x: 96px;
+      --safe-y: 54px;
+      --bg: #0b0d12;
+      --ink: #f4f6fb;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .stage {
+      position: relative;
+      width: var(--canvas-w);
+      height: var(--canvas-h);
+      background: #000;
+      overflow: hidden;
+    }
+    .media-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .grade-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at center, transparent 60%, rgba(0, 0, 0, 0.45) 100%);
+    }
+    .title-card {
+      position: absolute;
+      left: var(--safe-x);
+      bottom: var(--safe-y);
+      max-width: 72%;
+      pointer-events: none;
+    }
+    .eyebrow {
+      font-size: 20px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .headline {
+      font-size: 64px;
+      line-height: 1.06;
+      font-weight: 700;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.75);
+    }
+    .subtitle {
+      margin-top: 14px;
+      font-size: 26px;
+      opacity: 0.88;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+    }
+    .caption-bar {
+      position: absolute;
+      left: 50%;
+      bottom: var(--safe-y);
+      transform: translateX(-50%);
+      padding: 10px 22px;
+      font-size: 28px;
+      font-weight: 500;
+      background: rgba(11, 13, 18, 0.72);
+      border-radius: 6px;
+      opacity: 0;
+    }
+    .debug-guides .safe-frame {
+      position: absolute;
+      inset: var(--safe-y) var(--safe-x);
+      border: 2px dashed rgba(56, 189, 248, 0.55);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Add class "debug-guides" to .stage to preview 16:9 title-safe margins -->
+  <main class="stage" id="stage" data-aspect="16:9" data-fps="24">
+    <!-- Replace src with your local exported MP4/PNG layer (zero external CDNs, zero watermarks) -->
+    <video class="media-layer" id="bg-video" src="" autoplay muted playsinline></video>
+    <img class="media-layer" id="bg-still" src="" alt="" hidden />
+    <div class="grade-vignette"></div>
+
+    <header class="title-card" id="title-card">
+      <div class="eyebrow" id="eyebrow">ACT I</div>
+      <h1 class="headline" id="headline">Shot Title</h1>
+      <p class="subtitle" id="subtitle">Replace media src and animate with HyperFrames / GSAP</p>
+    </header>
+
+    <div class="caption-bar" id="caption-bar"></div>
+    <div class="safe-frame"></div>
+  </main>
+
+  <script>
+    // Minimal timeline hook ready for HyperFrames or local GSAP integration.
+    window.STUDIO_COMPOSITOR = {
+      aspect: "16:9",
+      fps: 24,
+      setCaption(text, visible = true) {
+        const el = document.getElementById("caption-bar");
+        if (!el) return;
+        el.textContent = text || "";
+        el.style.opacity = visible && text ? "1" : "0";
+      }
+    };
+  </script>
+</body>
+</html>
+

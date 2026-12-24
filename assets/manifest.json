@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "pack": "claude-blender-studio",
+  "creatorCredit": "Abhay Jangid",
+  "policy": "Zero bundled third-party binaries. Download only free $0 assets into the matching local git-ignored folder.",
+  "folders": {
+    "characters": "assets/characters/",
+    "animations": "assets/animations/",
+    "hdri": "assets/hdri/",
+    "sfx": "assets/sfx/"
+  },
+  "sources": {
+    "characters": [
+      {
+        "name": "KayKit Character Pack: Adventurers",
+        "url": "https://kaylousberg.itch.io/kaykit-adventurers",
+        "license": "CC0 1.0 (Free for personal & commercial use)",
+        "format": "GLTF/FBX low-poly rigged characters",
+        "dropInFolder": "assets/characters/",
+        "notes": "Ideal Tier 1-4 starter rigs with modular bone sockets."
+      },
+      {
+        "name": "Quaternius Ultimate Animated Characters",
+        "url": "https://quaternius.com/packs/ultimateanimatedcharacters.html",
+        "license": "CC0 1.0 / Free for commercial use",
+        "format": "FBX/GLTF low-poly animated characters",
+        "dropInFolder": "assets/characters/",
+        "notes": "Clean topology and lightweight vertex counts."
+      },
+      {
+        "name": "Kenney Character Packs",
+        "url": "https://kenney.nl/assets",
+        "license": "CC0 1.0 (Public domain)",
+        "format": "GLTF/OBJ/FBX",
+        "dropInFolder": "assets/characters/",
+        "notes": "Search Character/Blocky/Mini packs for ultra-fast EEVEE blocking."
+      },
+      {
+        "name": "Adobe Mixamo",
+        "url": "https://www.mixamo.com/",
+        "license": "Free Adobe account required (verify current terms; do not redistribute raw files)",
+        "format": "FBX rigged characters",
+        "dropInFolder": "assets/characters/",
+        "notes": "Auto-rigger fallback for custom humanoid meshes."
+      }
+    ],
+    "animations": [
+      {
+        "name": "Quaternius Universal Animation Library 1 & 2",
+        "url": "https://quaternius.com/packs/universalanimationlibrary.html",
+        "license": "CC0 1.0",
+        "format": "GLB/FBX",
+        "dropInFolder": "assets/animations/",
+        "notes": "Primary NLA clip library (idles, walks, runs, jumps, landings, combat)."
+      },
+      {
+        "name": "KayKit Character Animations",
+        "url": "https://kaylousberg.itch.io/kaykit-character-animations",
+        "license": "CC0 1.0",
+        "format": "GLTF/FBX",
+        "dropInFolder": "assets/animations/",
+        "notes": "Matches KayKit Adventurer rigs directly."
+      },
+      {
+        "name": "Adobe Mixamo Animations (.FBX)",
+        "url": "https://www.mixamo.com/",
+        "license": "Free Adobe account required (do not redistribute raw files)",
+        "format": "FBX (Download without skin for retargeting)",
+        "dropInFolder": "assets/animations/",
+        "notes": "Retarget via NLA/Rigify with foot-lock cleanup."
+      }
+    ],
+    "texturesAndHdris": [
+      {
+        "name": "Poly Haven (Textures, HDRIs & Models)",
+        "url": "https://polyhaven.com/",
+        "license": "CC0 1.0 (Public domain)",
+        "format": "1K/2K PBR maps & HDR/EXR (pull via mcp-for-blender)",
+        "dropInFolder": "assets/hdri/",
+        "notes": "Cap downloads to 1K on Tier 1 and 1K-2K on Tier 2-3 to protect VRAM and disk."
+      }
+    ],
+    "sfxAndFoley": [
+      {
+        "name": "Sonniss GDC Game Audio Bundle",
+        "url": "https://sonniss.com/gameaudiogdc/",
+        "license": "Royalty-free WAV (commercial & non-commercial; no raw redistribution)",
+        "format": "WAV",
+        "dropInFolder": "assets/sfx/",
+        "notes": "Rich multi-layer transients, metal impacts, wind, and rain beds."
+      },
+      {
+        "name": "Freesound (CC0 Filter)",
+        "url": "https://freesound.org/",
+        "license": "Filter strictly by Creative Commons 0 (CC0)",
+        "format": "WAV/FLAC",
+        "dropInFolder": "assets/sfx/",
+        "notes": "Free account required for downloads; prefer uncompressed WAV."
+      }
+    ]
+  }
+}
+
