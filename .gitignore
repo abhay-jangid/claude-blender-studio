@@ -1,0 +1,51 @@
+# Generated studio outputs and media
+projects/
+renders/
+frames/
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.exr
+*.wav
+*.mp3
+
+# Downloaded and local assets (keep folder markers and manifest)
+assets/characters/*
+assets/animations/*
+assets/sfx/*
+assets/hdri/*
+!assets/**/.gitkeep
+!assets/manifest.json
+
+# Blender backups and physics caches
+*.blend1
+*.blend2
+*.blend@
+blendcache_*/
+*.bphys
+
+# Local Claude and machine state (may contain hardware info or user paths)
+.claude/machine-profile.json
+.claude/blender-caps.json
+.claude/settings.local.json
+.claude/.state/
+
+# Dependencies and caches
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.uv-cache/
+
+# Secrets and credentials
+.env
+.env.*
+kaggle.json
+
+# OS metadata
+Thumbs.db
+Desktop.ini
+.DS_Store
+

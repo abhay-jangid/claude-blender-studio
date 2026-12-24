@@ -1,0 +1,6 @@
+{
+  "env": {
+    "BLENDER_MCP_SAFE_MODE": "1"
+  }
+}
+
