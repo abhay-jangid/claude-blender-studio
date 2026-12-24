@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 24" width="1280" height="24" role="presentation" aria-hidden="true">
+  <defs>
+    <linearGradient id="rail-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0B0F17" stop-opacity="0"/>
+      <stop offset="18%" stop-color="#1E293B" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#EA7600" stop-opacity="0.85"/>
+      <stop offset="82%" stop-color="#00E5FF" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#0B0F17" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="pulse-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#EA7600" stop-opacity="0"/>
+      <stop offset="40%" stop-color="#EA7600" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#FFB703" stop-opacity="1"/>
+      <stop offset="70%" stop-color="#00E5FF" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0"/>
+    </linearGradient>
+
+    <filter id="beam-glow" x="-10%" y="-200%" width="120%" height="500%">
+      <feGaussianBlur stdDeviation="3.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect x="0" y="11" width="1280" height="2" rx="1" fill="url(#rail-grad)"/>
+
+  <rect x="-260" y="10.5" width="260" height="3" rx="1.5" fill="url(#pulse-grad)" filter="url(#beam-glow)">
+    <animate attributeName="x" from="-260" to="1280" dur="4.2s" repeatCount="indefinite"/>
+  </rect>
+
+  <polygon points="640,6 647,12 640,18 633,12" fill="#0B0F17" stroke="#FFB703" stroke-width="1.4" filter="url(#beam-glow)">
+    <animate attributeName="opacity" values="0.65;1;0.65" dur="2.8s" repeatCount="indefinite"/>
+  </polygon>
+</svg>
+

@@ -1,0 +1,314 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420" role="img" aria-labelledby="cbs-title cbs-desc">
+  <title id="cbs-title">CLAUDE BLENDER STUDIO</title>
+  <desc id="cbs-desc">Dark 3D animation and VFX viewport banner with rotating wireframe rig, perspective grid, axis gizmo, volumetric spotlights, and wind spark particles.</desc>
+
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070A10"/>
+      <stop offset="50%" stop-color="#0B0F17"/>
+      <stop offset="100%" stop-color="#090D14"/>
+    </linearGradient>
+
+    <radialGradient id="core-glow" cx="50%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="#EA7600" stop-opacity="0.22"/>
+      <stop offset="45%" stop-color="#00E5FF" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0B0F17" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="beam-left" x1="0%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.18"/>
+      <stop offset="65%" stop-color="#00E5FF" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="beam-right" x1="100%" y1="0%" x2="20%" y2="100%">
+      <stop offset="0%" stop-color="#EA7600" stop-opacity="0.20"/>
+      <stop offset="65%" stop-color="#FFB703" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#EA7600" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="fog-horizon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0B0F17" stop-opacity="0.95"/>
+      <stop offset="35%" stop-color="#0E1524" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#070A10" stop-opacity="0.92"/>
+    </linearGradient>
+
+    <linearGradient id="title-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="55%" stop-color="#FFFFFF"/>
+      <stop offset="82%" stop-color="#FFB703"/>
+      <stop offset="100%" stop-color="#EA7600"/>
+    </linearGradient>
+
+    <linearGradient id="edge-orange" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB703"/>
+      <stop offset="100%" stop-color="#EA7600"/>
+    </linearGradient>
+
+    <linearGradient id="edge-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+
+    <filter id="glow-orange" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="glow-cyan" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="soft-blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+
+    <clipPath id="vp-clip">
+      <rect x="0" y="0" width="1280" height="420" rx="14" ry="14"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .hud-font { font-family: "Segoe UI", "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif; }
+    .mono-font { font-family: "Cascadia Code", "JetBrains Mono", "Consolas", ui-monospace, monospace; }
+
+    @keyframes slowSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes reverseSpin {
+      0% { transform: rotate(360deg); }
+      100% { transform: rotate(0deg); }
+    }
+    @keyframes rigPulse {
+      0%, 100% { opacity: 0.78; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.045); }
+    }
+    @keyframes recBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.2; }
+    }
+    @keyframes beamBreath {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; }
+    }
+    @keyframes gridShimmer {
+      0%, 100% { opacity: 0.34; }
+      50% { opacity: 0.50; }
+    }
+    .spin-outer {
+      transform-origin: 960px 210px;
+      animation: slowSpin 34s linear infinite;
+    }
+    .spin-inner {
+      transform-origin: 960px 210px;
+      animation: reverseSpin 22s linear infinite;
+    }
+    .pulse-rig {
+      transform-origin: 960px 210px;
+      animation: rigPulse 5.2s ease-in-out infinite;
+    }
+    .rec-dot { animation: recBlink 1.6s steps(1, end) infinite; }
+    .beam-anim { animation: beamBreath 6.5s ease-in-out infinite; }
+    .grid-anim { animation: gridShimmer 7s ease-in-out infinite; }
+  </style>
+
+  <g clip-path="url(#vp-clip)">
+    <!-- Deep obsidian studio backdrop -->
+    <rect x="0" y="0" width="1280" height="420" fill="url(#bg-grad)"/>
+    <rect x="0" y="0" width="1280" height="420" fill="url(#core-glow)"/>
+
+    <!-- Ambient volumetric pools -->
+    <ellipse cx="960" cy="210" rx="260" ry="155" fill="#EA7600" opacity="0.08" filter="url(#soft-blur)"/>
+    <ellipse cx="320" cy="195" rx="280" ry="130" fill="#00E5FF" opacity="0.05" filter="url(#soft-blur)"/>
+
+    <!-- Volumetric spotlight beams -->
+    <g class="beam-anim">
+      <polygon points="80,0 260,0 740,420 420,420" fill="url(#beam-left)"/>
+      <polygon points="1030,0 1240,0 990,420 710,420" fill="url(#beam-right)"/>
+    </g>
+
+    <!-- 3D Perspective floor grid -->
+    <g class="grid-anim" stroke="#00E5FF" stroke-width="1" fill="none">
+      <!-- Radial perspective rays from vanishing point (640, 224) -->
+      <line x1="640" y1="224" x2="-220" y2="420" stroke-opacity="0.28"/>
+      <line x1="640" y1="224" x2="-40" y2="420" stroke-opacity="0.30"/>
+      <line x1="640" y1="224" x2="140" y2="420" stroke-opacity="0.32"/>
+      <line x1="640" y1="224" x2="310" y2="420" stroke-opacity="0.35"/>
+      <line x1="640" y1="224" x2="475" y2="420" stroke-opacity="0.38"/>
+      <line x1="640" y1="224" x2="640" y2="420" stroke="#EA7600" stroke-opacity="0.48" stroke-width="1.2"/>
+      <line x1="640" y1="224" x2="805" y2="420" stroke-opacity="0.38"/>
+      <line x1="640" y1="224" x2="970" y2="420" stroke-opacity="0.35"/>
+      <line x1="640" y1="224" x2="1140" y2="420" stroke-opacity="0.32"/>
+      <line x1="640" y1="224" x2="1320" y2="420" stroke-opacity="0.30"/>
+      <line x1="640" y1="224" x2="1500" y2="420" stroke-opacity="0.28"/>
+      <!-- Perspective horizontal depth lines -->
+      <line x1="0" y1="234" x2="1280" y2="234" stroke-opacity="0.14"/>
+      <line x1="0" y1="250" x2="1280" y2="250" stroke-opacity="0.18"/>
+      <line x1="0" y1="272" x2="1280" y2="272" stroke-opacity="0.22"/>
+      <line x1="0" y1="302" x2="1280" y2="302" stroke-opacity="0.26"/>
+      <line x1="0" y1="342" x2="1280" y2="342" stroke-opacity="0.30"/>
+      <line x1="0" y1="392" x2="1280" y2="392" stroke-opacity="0.35"/>
+    </g>
+
+    <!-- Horizon fog fade over grid -->
+    <rect x="0" y="216" width="1280" height="204" fill="url(#fog-horizon)"/>
+    <line x1="0" y1="224" x2="1280" y2="224" stroke="#00E5FF" stroke-opacity="0.18" stroke-width="1"/>
+
+    <!-- Central-right 3D wireframe rig & axis gizmo -->
+    <g class="pulse-rig">
+      <!-- Orbit rings -->
+      <ellipse cx="960" cy="210" rx="158" ry="48" fill="none" stroke="#00E5FF" stroke-opacity="0.25" stroke-width="1.2" stroke-dasharray="6 6" transform="rotate(-14 960 210)"/>
+      <ellipse cx="960" cy="210" rx="134" ry="134" fill="none" stroke="#EA7600" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="4 10"/>
+
+      <!-- Outer rotating isometric wireframe cube/hexagon rig -->
+      <g class="spin-outer" stroke="url(#edge-orange)" stroke-width="1.6" fill="none" opacity="0.85">
+        <polygon points="960,104 1052,157 1052,263 960,316 868,263 868,157"/>
+        <line x1="960" y1="104" x2="960" y2="210" stroke-opacity="0.7"/>
+        <line x1="1052" y1="157" x2="960" y2="210" stroke-opacity="0.7"/>
+        <line x1="868" y1="157" x2="960" y2="210" stroke-opacity="0.7"/>
+        <line x1="960" y1="316" x2="960" y2="210" stroke-dasharray="4 4" stroke-opacity="0.45"/>
+        <line x1="1052" y1="263" x2="960" y2="210" stroke-dasharray="4 4" stroke-opacity="0.45"/>
+        <line x1="868" y1="263" x2="960" y2="210" stroke-dasharray="4 4" stroke-opacity="0.45"/>
+        <!-- Glowing orange vertices -->
+        <g fill="#FFB703" stroke="none" filter="url(#glow-orange)">
+          <circle cx="960" cy="104" r="4"/>
+          <circle cx="1052" cy="157" r="4"/>
+          <circle cx="1052" cy="263" r="4"/>
+          <circle cx="960" cy="316" r="4"/>
+          <circle cx="868" cy="263" r="4"/>
+          <circle cx="868" cy="157" r="4"/>
+          <circle cx="960" cy="210" r="3.5" fill="#00E5FF"/>
+        </g>
+      </g>
+
+      <!-- Inner counter-rotating wireframe icosahedron/octahedron -->
+      <g class="spin-inner" stroke="url(#edge-cyan)" stroke-width="1.3" fill="none" opacity="0.9">
+        <polygon points="960,140 1020,192 998,266 922,266 900,192"/>
+        <polygon points="960,140 1020,192 960,210" fill="#00E5FF" fill-opacity="0.06"/>
+        <polygon points="960,140 900,192 960,210" fill="#EA7600" fill-opacity="0.06"/>
+        <line x1="960" y1="140" x2="960" y2="280" stroke-opacity="0.5"/>
+        <line x1="900" y1="192" x2="1020" y2="192" stroke-opacity="0.5"/>
+        <line x1="922" y1="266" x2="1020" y2="192" stroke-opacity="0.4"/>
+        <line x1="998" y1="266" x2="900" y2="192" stroke-opacity="0.4"/>
+        <g fill="#00E5FF" stroke="none" filter="url(#glow-cyan)">
+          <circle cx="960" cy="140" r="3"/>
+          <circle cx="1020" cy="192" r="2.8"/>
+          <circle cx="998" cy="266" r="2.8"/>
+          <circle cx="922" cy="266" r="2.8"/>
+          <circle cx="900" cy="192" r="2.8"/>
+        </g>
+      </g>
+
+      <!-- Blender Axis Gizmo (X / Y / Z) -->
+      <g class="mono-font" font-size="11" font-weight="700">
+        <!-- X axis (Blender Orange) -->
+        <line x1="960" y1="210" x2="1116" y2="236" stroke="#EA7600" stroke-width="2" filter="url(#glow-orange)"/>
+        <circle cx="1116" cy="236" r="5" fill="#EA7600"/>
+        <text x="1126" y="240" fill="#FFB703">X</text>
+        <!-- Y axis (Volumetric Cyan) -->
+        <line x1="960" y1="210" x2="824" y2="252" stroke="#00E5FF" stroke-width="2" filter="url(#glow-cyan)"/>
+        <circle cx="824" cy="252" r="5" fill="#00E5FF"/>
+        <text x="807" y="256" fill="#00E5FF">Y</text>
+        <!-- Z axis (Cinema Amber) -->
+        <line x1="960" y1="210" x2="960" y2="62" stroke="#FFB703" stroke-width="2" filter="url(#glow-orange)"/>
+        <circle cx="960" cy="62" r="5" fill="#FFB703"/>
+        <text x="971" y="66" fill="#FDE68A">Z</text>
+      </g>
+    </g>
+
+    <!-- Drifting wind / spark particles along diagonal wind vector -->
+    <g>
+      <circle cx="110" cy="310" r="2.2" fill="#FFB703" opacity="0.8">
+        <animateTransform attributeName="transform" type="translate" from="0 0" to="420 -180" dur="7s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.9;0.9;0" dur="7s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="240" cy="360" r="1.8" fill="#00E5FF" opacity="0.8">
+        <animateTransform attributeName="transform" type="translate" from="0 0" to="520 -220" dur="9s" begin="-2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.85;0.7;0" dur="9s" begin="-2s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="490" cy="380" r="2.4" fill="#EA7600" opacity="0.85">
+        <animateTransform attributeName="transform" type="translate" from="0 0" to="480 -210" dur="6.2s" begin="-1.3s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;1;0.8;0" dur="6.2s" begin="-1.3s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="670" cy="340" r="1.6" fill="#FFB703" opacity="0.75">
+        <animateTransform attributeName="transform" type="translate" from="0 0" to="390 -190" dur="8.1s" begin="-3.5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.9;0.6;0" dur="8.1s" begin="-3.5s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="760" cy="390" r="2.1" fill="#00E5FF" opacity="0.8">
+        <animateTransform attributeName="transform" type="translate" from="0 0" to="440 -240" dur="7.4s" begin="-4s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.85;0.5;0" dur="7.4s" begin="-4s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="90" cy="180" r="1.5" fill="#EA7600" opacity="0.7">
+        <animateTransform attributeName="transform" type="translate" from="0 0" to="460 -120" dur="10s" begin="-5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.8;0.6;0" dur="10s" begin="-5s" repeatCount="indefinite"/>
+      </circle>
+      <!-- Subtle rain/wind streaks -->
+      <line x1="180" y1="80" x2="225" y2="62" stroke="#00E5FF" stroke-width="1" opacity="0.28">
+        <animateTransform attributeName="transform" type="translate" from="-100 40" to="760 -200" dur="4.6s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.45;0" dur="4.6s" repeatCount="indefinite"/>
+      </line>
+      <line x1="560" y1="290" x2="612" y2="269" stroke="#FFB703" stroke-width="1.1" opacity="0.3">
+        <animateTransform attributeName="transform" type="translate" from="-80 30" to="580 -210" dur="3.9s" begin="-1.6s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.55;0" dur="3.9s" begin="-1.6s" repeatCount="indefinite"/>
+      </line>
+    </g>
+
+    <!-- Main Left Typography Panel -->
+    <g>
+      <rect x="64" y="118" width="168" height="26" rx="4" fill="#111827" stroke="#EA7600" stroke-opacity="0.65" stroke-width="1"/>
+      <circle cx="80" cy="131" r="4" fill="#EA7600" filter="url(#glow-orange)"/>
+      <text x="92" y="135" class="mono-font" font-size="11" font-weight="700" letter-spacing="1.6" fill="#FFB703">PHASE 1-4 // v1.0.0</text>
+
+      <text x="64" y="200" class="hud-font" font-size="56" font-weight="800" letter-spacing="1.5" fill="url(#title-grad)">CLAUDE BLENDER</text>
+      <text x="64" y="254" class="hud-font" font-size="56" font-weight="800" letter-spacing="1.5" fill="url(#title-grad)">STUDIO</text>
+
+      <rect x="64" y="274" width="220" height="3" rx="1.5" fill="url(#edge-orange)"/>
+      <rect x="292" y="274" width="84" height="3" rx="1.5" fill="url(#edge-cyan)"/>
+
+      <text x="64" y="308" class="mono-font" font-size="15" font-weight="600" letter-spacing="2.4" fill="#CBD5E1">ZERO-COST AI-DIRECTED 3D &amp; VFX PIPELINE</text>
+      <text x="64" y="334" class="hud-font" font-size="14" fill="#94A3B8">Adaptive Tier 1-4 · 5-Layer Physics · Speed-of-Sound Foley · Free Kaggle T4x2</text>
+    </g>
+
+    <!-- Cinema Camera Viewfinder Corners -->
+    <g stroke="#00E5FF" stroke-width="2" fill="none" opacity="0.68">
+      <path d="M24,54 L24,24 L54,24"/>
+      <path d="M1226,24 L1256,24 L1256,54"/>
+      <path d="M24,366 L24,396 L54,396"/>
+      <path d="M1226,396 L1256,396 L1256,366"/>
+    </g>
+
+    <!-- Top Viewfinder HUD -->
+    <g class="mono-font" font-size="11.5" font-weight="600" letter-spacing="1.2">
+      <circle cx="72" cy="40" r="4.5" fill="#EF4444" class="rec-dot"/>
+      <text x="84" y="44" fill="#F87171">REC</text>
+      <text x="130" y="44" fill="#94A3B8">24 FPS</text>
+      <text x="196" y="44" fill="#475569">|</text>
+      <text x="214" y="44" fill="#94A3B8">180° SHUTTER</text>
+      <text x="328" y="44" fill="#475569">|</text>
+      <text x="346" y="44" fill="#00E5FF">AgX</text>
+      <text x="386" y="44" fill="#475569">|</text>
+      <text x="404" y="44" fill="#94A3B8">1M = 1U</text>
+
+      <text x="1210" y="44" text-anchor="end" fill="#00E5FF">EEVEE / KAGGLE T4x2</text>
+    </g>
+
+    <!-- Bottom Viewfinder HUD & Creator Tag -->
+    <g class="mono-font" font-size="11" letter-spacing="1.4">
+      <text x="64" y="384" fill="#64748B">LOCAL MCP 127.0.0.1:9876 · SAFE_MODE=1</text>
+      <rect x="976" y="366" width="242" height="24" rx="4" fill="#111827" fill-opacity="0.88" stroke="#00E5FF" stroke-opacity="0.35" stroke-width="1"/>
+      <text x="1097" y="382" text-anchor="middle" fill="#E2E8F0">CREATED BY <tspan fill="#FFB703" font-weight="700">ABHAY JANGID</tspan></text>
+    </g>
+
+    <!-- Outer crisp border -->
+    <rect x="0.75" y="0.75" width="1278.5" height="418.5" rx="13.5" ry="13.5" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+  </g>
+</svg>
+
