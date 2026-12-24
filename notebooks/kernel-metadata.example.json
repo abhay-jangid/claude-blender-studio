@@ -1,0 +1,16 @@
+{
+  "id": "YOUR_KAGGLE_USERNAME/claude-blender-studio-render",
+  "title": "claude-blender-studio-render",
+  "code_file": "wan22_kaggle_t4x2.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
+

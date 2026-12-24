@@ -1,10 +1,10 @@
 # CLAUDE BLENDER STUDIO
 
-![Version](https://img.shields.io/badge/version-0.2.0-blue) ![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D6) ![License](https://img.shields.io/badge/license-MIT-green)
+![Version](https://img.shields.io/badge/version-0.3.0-blue) ![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D6) ![License](https://img.shields.io/badge/license-MIT-green)
 
 **Created by Abhay Jangid**
 Local-first, `$0`-default onboarding, hardware tiering, live version auditing, safe auto-setup, and MCP bridge for Blender + Claude Code on Windows.
-**Phase 2 Complete (`v0.2.0`):** Cinema Rulebook (`scene_manifest.schema.json`), `audit_scene.py`, `verify-shot.ps1`, 7 lean studio skills, `$0` asset manifest, and Blender/HyperFrames starter templates.
+**Status (`v0.3.0`):** Phases 1–3 complete (Onboarding, Cinema Rulebook + 7 core skills, Free Kaggle T4x2 Cloud Track + optional `cloud-render` skill). Next: Phase 4 QA & Launch.
 
 > Built by Abhay Jangid — if this pack saved you hours, give the repo a Star on GitHub: https://github.com/abhay-jangid/claude-blender-studio
 

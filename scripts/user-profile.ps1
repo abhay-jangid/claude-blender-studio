@@ -446,6 +446,7 @@ function Get-ActiveStudioSkills {
         'rig-and-motion',
         'physics-and-vfx',
         'foley-and-sound',
+        'cloud-render',
         'quality-gate'
     )
     $tracksLower = @($SelectedTracks | ForEach-Object { ([string]$_).ToLowerInvariant() })
@@ -475,7 +476,7 @@ function Get-ActiveStudioSkills {
             }
         }
         if ($tracksLower -contains 'hybrid-photoreal') {
-            foreach ($s in @('world-and-lookdev', 'rig-and-motion', 'physics-and-vfx', 'foley-and-sound')) {
+            foreach ($s in @('world-and-lookdev', 'rig-and-motion', 'physics-and-vfx', 'foley-and-sound', 'cloud-render')) {
                 if (-not $wanted.Contains($s)) { [void]$wanted.Add($s) }
             }
         }
